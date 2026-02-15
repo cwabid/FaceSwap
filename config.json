@@ -1,0 +1,35 @@
+{
+    "gpu": {
+        "enabled": true,
+        "memory_limit_percent": 80,
+        "total_gpu_memory_gb": 8,
+        "device_id": 0
+    },
+    "quality": {
+        "detection_size": 640,
+        "jpeg_quality": 95,
+        "jpeg_optimize": true,
+        "png_compression": 3
+    },
+    "monitoring": {
+        "show_per_image_stats": true,
+        "show_detailed_breakdown": true,
+        "print_summary": true
+    },
+    "ui": {
+        "window_width": 1400,
+        "window_height": 800,
+        "source_canvas_width": 300,
+        "source_canvas_height": 300,
+        "target_canvas_width": 300,
+        "target_canvas_height": 300,
+        "target_thumbnail_width": 300,
+        "target_thumbnail_height": 300,
+        "result_thumbnail_width": 300,
+        "result_thumbnail_height": 300
+    },
+    "model": {
+        "name": "buffalo_l",
+        "swapper_model": "inswapper_128.onnx"
+    }
+}
