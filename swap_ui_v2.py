@@ -27,21 +27,26 @@ class FaceSwapUI:
     """Main UI application for batch face swapping"""
     
     def __init__(self, root):
+        print("[DEBUG] FaceSwapUI.__init__() - Initializing UI")
         self.root = root
         self.root.title("Face Swap Application - Batch Processing")
         
         # Load configuration
+        print("[DEBUG] FaceSwapUI.__init__() - Loading configuration...")
         self.config = Config()
         
         # Set window size from config
         window_width = self.config.get('ui', 'window_width')
         window_height = self.config.get('ui', 'window_height')
+        print(f"[DEBUG] FaceSwapUI.__init__() - Window size: {window_width}x{window_height}")
         self.root.geometry(f"{window_width}x{window_height}")
         
         # Initialize core components
+        print("[DEBUG] FaceSwapUI.__init__() - Initializing core components...")
         self.model_manager = ModelManager(self.config)
         self.resource_monitor = ResourceMonitor()
         self.face_processor = None  # Created after models load
+        print("[DEBUG] FaceSwapUI.__init__() - Core components initialized")
         
         # UI state
         self.src_path = None
@@ -51,9 +56,11 @@ class FaceSwapUI:
         self.models_loaded = False
         
         # Setup UI
+        print("[DEBUG] FaceSwapUI.__init__() - Setting up UI...")
         self.setup_ui()
         
         # Load models in background
+        print("[DEBUG] FaceSwapUI.__init__() - Starting model loading thread...")
         self.load_models_thread = threading.Thread(target=self.load_models, daemon=True)
         self.load_models_thread.start()
     
@@ -205,10 +212,14 @@ class FaceSwapUI:
     
     def load_models(self):
         """Load AI models in background thread"""
+        print("[DEBUG] FaceSwapUI.load_models() - Loading models in background thread")
         def update_status(message):
+            print(f"[DEBUG] FaceSwapUI.load_models() - Status update: {message}")
             self.root.after(0, lambda: self.status_label.config(text=message))
         
+        print("[DEBUG] FaceSwapUI.load_models() - Calling model_manager.load_models()...")
         analyzer, swapper = self.model_manager.load_models(status_callback=update_status)
+        print(f"[DEBUG] FaceSwapUI.load_models() - Models loaded: analyzer={analyzer is not None}, swapper={swapper is not None}")
         
         if analyzer and swapper:
             self.face_processor = FaceProcessor(self.model_manager, self.resource_monitor)

@@ -10,7 +10,9 @@ def setup_nvidia_paths():
     Auto-configure NVIDIA CUDA library paths to fix GPU DLL issues.
     This must be called before importing any ONNX Runtime or InsightFace modules.
     """
+    print("[DEBUG] setup_nvidia_paths() - Configuring NVIDIA paths")
     script_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    print(f"[DEBUG] setup_nvidia_paths() - Script dir: {script_dir}")
     
     nvidia_paths = [
         os.path.join(script_dir, 'env', 'Lib', 'site-packages', 'nvidia', 'cudnn', 'bin'),
@@ -24,9 +26,12 @@ def setup_nvidia_paths():
             paths_added.append(path)
     
     if paths_added:
+        print("[DEBUG] setup_nvidia_paths() - Paths added to PATH")
         print("🎮 GPU Libraries configured:")
         for path in paths_added:
             lib_name = os.path.basename(os.path.dirname(path))
             print(f"   ✓ {lib_name}")
+    else:
+        print("[DEBUG] setup_nvidia_paths() - No new paths added (already configured or not found)")
     
     return len(paths_added) > 0

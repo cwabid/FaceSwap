@@ -9,11 +9,13 @@ class Config:
     """Load and manage configuration from config.json"""
     
     def __init__(self, config_file='config.json'):
+        print(f"[DEBUG] Config.__init__() - Loading config from: {config_file}")
         self.config_file = config_file
         self.config = self.load_config()
     
     def load_config(self):
         """Load configuration from JSON file"""
+        print(f"[DEBUG] Config.load_config() - Reading config file")
         try:
             if os.path.exists(self.config_file):
                 with open(self.config_file, 'r') as f:
@@ -39,8 +41,13 @@ class Config:
                 "device_id": 0
             },
             "quality": {
-                "detection_size": 640,
-                "jpeg_quality": 95,
+                "detection_size": "auto",
+                "detection_size_min": 512,
+                "detection_size_max": 1280,
+                "det_thresh": 0.5,
+                "face_enhancement": False,
+                "jpeg_quality": 100,
+                "jpeg_subsampling": 0,
                 "jpeg_optimize": True,
                 "png_compression": 3
             },
